@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+<div class="chat" id="chatroom">
+    <form id="room" class="room">
+        <select id="chats" name="chats">
+            <option value="gen">general</option>
+            <option value="games">games</option>
+            <option value="help">help</option>
+        </select>
+        <button type="submit">select</button>
+    </form>
+    
+    <label for="msg"><b>Message</b></label>
+
+    <form id="chatForm" class="chatForm">
+        <input id="msgInput" type="text" placeholder="type a message.." name="msg" required></textarea>
+        <button type="submit">Send</button>
+    </form>
+        
+</div>
+<%- include('partials/footer') %>
