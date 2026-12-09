@@ -13,12 +13,15 @@ app.set('views', path.join(__dirname, 'views'))
 app.set('view engine', 'ejs')
 // paths
 app.get('/', (req, res) => {
-    res.sendFile(path.join(__dirname, 'index.html'))
+    res.render('index', {
+        title: "index",
+        navs: [{ 'href': '/', 'text': "home" }, { "href": '/form', "text": 'form' }]
+    });
 })
 
 app.get('/chat', (req, res) => {
     res.render('chat', {
-        title: "stupid form thing",
+        title: "Chat room",
         navs: [{ 'href': '/', 'text': "home" }, { "href": '/form', "text": 'form' }]
     });
 })
