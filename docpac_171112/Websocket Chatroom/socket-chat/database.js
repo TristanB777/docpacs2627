@@ -1,6 +1,6 @@
 const Database = require('better-sqlite3')
 
-const db = new Database(path.join(__dirname, "./data/user.db"))
+const db = new Database(path.join(__dirname, "./data/chat.db"))
 
 const userMake = `CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
