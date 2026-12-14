@@ -1,11 +1,25 @@
-const Database = require('better-sqlite3')
+const fs = require("fs")
+const path = require("path")
+const Database = require("better-sqlite3")
 
-const db = new Database(path.join(__dirname, "./data/chat.db"))
+const dataDir = path.join(__dirname, "data")
+fs.mkdirSync(dataDir, { recursive: true })
 
-const userMake = `CREATE TABLE IF NOT EXISTS users (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username UNIQUE TEXT,
-    password_hash TEXT,
-    created_at DATE);`
+let db
+try {
+    db = new Database(path.join(dataDir, "chat.db"))
+} catch (err) {
+    console.error("Could not open the database:", err.message)
+    process.exit(1)
+}
 
-console
+db.exec(`
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT NOT NULL UNIQUE,
+        password_hash TEXT NOT NULL,
+        created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+    )
+`)
+
+module.exports = db
