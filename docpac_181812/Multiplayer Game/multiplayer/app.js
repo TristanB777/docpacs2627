@@ -32,6 +32,7 @@ io.on('connection', (socket) => {
     //tell a disconnect
     socket.on('disconnect', () => {
       console.log('user disconnected');
+      delete gameState.players[socket.id]
     });
     //player socket emit
     socket.on('newPlayer', () => {
@@ -42,8 +43,18 @@ io.on('connection', (socket) => {
             height: 25
         }
     })
+    socket.on('state', (gameState) => {
+            rawPlayer(gameState.players[player])
+        }
+    })
 });
-// game store
+
+// updates players states
+setInterval(() => {
+    io.sockets.emit('state', gameState);
+}, 1000 / 60);
+
+// game players store
 const gameState = {
     players: {}
 }
