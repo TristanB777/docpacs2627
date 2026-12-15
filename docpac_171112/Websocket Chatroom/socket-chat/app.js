@@ -222,7 +222,7 @@ io.on("connection", (socket) => {
 
 
 // server start message
-server.listen(PORT, () => {
+httpServer.listen(PORT, () => {
     console.log(`server running at http://localhost:${PORT}`);
     
 })
