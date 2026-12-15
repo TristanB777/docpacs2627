@@ -44,6 +44,7 @@ io.on('connection', (socket) => {
         }
     })
     socket.on('state', (gameState) => {
+        for (let player in gameState.players) {
             rawPlayer(gameState.players[player])
         }
     })
