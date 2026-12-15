@@ -1,7 +1,7 @@
-const express = require("express")
-const { createServer } = require("node:http")
-const path = require('path')
-const { Server } = require('socket.io')
+const express = require("express");
+const { createServer } = require("node:http");
+const path = require('path');
+const { Server } = require('socket.io');
 
 
 const app = express();
@@ -27,11 +27,26 @@ app.get('/game', (req, res) => {
 });
 
 io.on('connection', (socket) => {
-    console.log('a user connected');
+    //tell a connect
+    console.log(`a user connected (${socket.id})`);
+    //tell a disconnect
     socket.on('disconnect', () => {
       console.log('user disconnected');
     });
+    //player socket emit
+    socket.on('newPlayer', () => {
+        gameState.players[socket.id] = {
+            x: 250,
+            y: 250,
+            width: 25,
+            height: 25
+        }
+    })
 });
+// game store
+const gameState = {
+    players: {}
+}
 
 server.listen(3000, () => {
     console.log("server running at http://localhost:3000");
