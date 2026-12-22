@@ -2,13 +2,34 @@ const socket = io();
 
 socket.emit('newPlayer')
 
-const drawPlayer = (player) => {
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const countDiv = document.getElementById('playerCount');
+
+const drawThings = (thing) => {
     ctx.beginPath();
-    ctx.rect(player.x, player.y, player.width, player.height);
-    ctx.fillstyle = '#0095DD';
+    ctx.rect(thing.x, thing.y, thing.width, thing.height);
+    ctx.fillStyle = `rgb(${thing.r}, ${thing.g}, ${thing.b}`;
     ctx.fill()
     ctx.closePath();
 };
+
+socket.on("userCount", (count) => {
+  countDiv.textContent = `Player count: ${count}`
+});
+socket.on("touchCount", (score) => {
+  countDiv.textContent = `Your touches: ${score}`
+});
+
+socket.on('state', (gameState) => {
+  ctx.clearRect(0, 0, 800, 600)
+  for (let wall in gameState.walls) {
+    drawThings(gameState.walls[wall]);
+  };
+  for (let player in gameState.players) {
+      drawThings(gameState.players[player])
+  };
+});
 
 const playerMovement = {
     up: false,
@@ -16,6 +37,7 @@ const playerMovement = {
     left: false,
     right: false
 };
+
 const keyDownHandler = (e) => {
     if (e.keyCode == 39) {
      playerMovement.right = true;
@@ -38,3 +60,11 @@ const keyUpHandler = (e) => {
       playerMovement.down = false;
     }
 };
+
+setInterval(() => {
+  socket.emit('playerMovement', playerMovement);
+}, 1000 / 60);
+
+document.addEventListener('keydown', keyDownHandler, false);
+document.addEventListener('keyup', keyUpHandler, false);
+
